@@ -1,7 +1,10 @@
 pipeline {
-    agent any
+    agent none
     stages {
         stage('Build Application') {
+            agent {
+                label 'Linux-SSH'
+            }
             steps {
                 sh 'mvn -f pom.xml clean package'
             }
@@ -9,6 +12,7 @@ pipeline {
             success {
                 echo "Now Archiving the Artifacts....."
                 archiveArtifacts artifacts: '**/*.war'
+                }
             }
         }
     }
